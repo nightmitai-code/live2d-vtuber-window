@@ -4,6 +4,7 @@ import type {
   ParamGroupId,
   ParamId,
   RenderOptions,
+  StudioCharacter,
   TrackingMode,
 } from '../types/live2d';
 
@@ -47,8 +48,6 @@ export interface TranslationDict {
   trackingMode: string;
   modeCursor: string;
   modeCursorShort: string;
-  modeGyro: string;
-  modeGyroShort: string;
   modeDemo: string;
   modeWebcam: string;
   modeManual: string;
@@ -61,29 +60,11 @@ export interface TranslationDict {
   bgDark: string;
   bgTransparent: string;
   bgChroma: string;
-  bgImage: string;
   switchBg: string;
-  uploadBg: string;
-  music: string;
-  musicDefault: string;
-  musicCustom: string;
-  musicUpload: string;
-  musicOff: string;
-  musicPromptTitle: string;
-  musicPromptBody: string;
-  musicPromptOn: string;
-  musicPromptOff: string;
-  qqSupportTitle: string;
-  qqSupportBody: string;
-  qqSupportJoin: string;
-  qqSupportLater: string;
   recenter: string;
   zoomIn: string;
   zoomOut: string;
   mobileToolbar: string;
-  moreTools: string;
-  hideChrome: string;
-  showChrome: string;
   // Expressions & vowels
   expressions: string;
   expressionsTitle: string;
@@ -111,25 +92,6 @@ export interface TranslationDict {
   smoothing: string;
   headGain: string;
   exprGain: string;
-  // iPhone VTS & OBS sync
-  sourceWebcam: string;
-  sourceIphoneVts: string;
-  iphoneIpLabel: string;
-  iphoneIpPlaceholder: string;
-  iphoneConnecting: string;
-  iphoneConnect: string;
-  iphoneDisconnect: string;
-  iphoneWaitingData: string;
-  copyObsUrl: string;
-  iphoneBridgeLocalOnly: string;
-  toastIphoneNeedIp: string;
-  toastIphoneInvalidIp: string;
-  toastIphoneRequested: string;
-  toastIphoneDisconnected: string;
-  toastIphoneConnectFailed: string;
-  toastObsUrlCopied: string;
-  shareLink: string;
-  toastShareCopied: string;
   // Inspector tabs & labels
   controlPanel: string;
   closePanel: string;
@@ -158,8 +120,6 @@ export interface TranslationDict {
   eyeJelly: string;
   clothIntensity: string;
   earBounce: string;
-  bustIntensity: string;
-  bustSoftness: string;
   breathSpeed: string;
   blinkInterval: string;
   maskBadge: string;
@@ -178,118 +138,24 @@ export interface TranslationDict {
   toastSnapshotSaved: string;
   toastExported: string;
   toastViewReset: string;
-  toastGyroOn: string;
-  toastGyroOff: string;
-  toastGyroCalibrated: string;
-  toastGyroDenied: string;
-  toastGyroUnsupported: string;
-  toastGyroHttpsRequired: string;
   // First-visit brand guide
   guideTitle: string;
   guideDesc: string;
   guideCta: string;
   guideDismiss: string;
-  guideDontShow: string;
-  tourSkip: string;
-  tourNext: string;
-  tourDone: string;
-  tourReplay: string;
-  tourHeaderTitle: string;
-  tourHeaderBody: string;
-  tourDockTitle: string;
-  tourDockBody: string;
-  tourStageTitle: string;
-  tourStageBody: string;
-  tourInspectorTitle: string;
-  tourInspectorBody: string;
-  tourHudTitle: string;
-  tourHudBody: string;
-  tourWorkshopTitle: string;
-  tourWorkshopBody: string;
-  tourTabsTitle: string;
-  tourTabsBody: string;
-  onlineCount: string;
   xPostLabel: string;
   xPostTooltip: string;
-  biliLabel: string;
-  biliTooltip: string;
-  qqLabel: string;
-  qqTooltip: string;
-  discordLabel: string;
-  discordTooltip: string;
   githubTooltip: string;
   previewLayer: string;
   previewBackdrop: string;
   downloadPng: string;
   fitView: string;
-  // Multi-character switcher
-  switchCharacter: string;
-  characterRoster: string;
-  characterActive: string;
-  characterSwitched: string;
-  characterNoLedHint: string;
-  // Command palette
-  commandPalette: string;
-  commandSearchPlaceholder: string;
-  commandEmpty: string;
-  commandHint: string;
-  commandGroupActions: string;
-  commandGroupCharacters: string;
-  commandGroupExpressions: string;
-  commandGroupModes: string;
-  // Undo / Redo
-  undo: string;
-  redo: string;
-  toastUndone: string;
-  toastRedone: string;
-  nothingToUndo: string;
-  nothingToRedo: string;
-  // Contextual hints
-  contextHintTitle: string;
-  contextHintCursor: string;
-  contextHintManual: string;
-  contextHintDemo: string;
-  contextHintWebcam: string;
-  contextHintCharacter: string;
-  // Desktop Pet mode
-  petMode: string;
-  petRunning: string;
-  petStageTitle: string;
-  petStageDesc: string;
-  petRecall: string;
-  petShow: string;
-  petHide: string;
-  petLock: string;
-  petUnlock: string;
-  petResetSize: string;
-  petSwitchChar: string;
-  petResizeHint: string;
-  petTrackingActive: string;
-  petLockedBadge: string;
-  petHiddenBadge: string;
-  toastPetOpened: string;
-  toastPetClosed: string;
-  toastPetFailed: string;
-  toastPetElectronMissing: string;
-  // Web Document PiP Mini Stage
-  miniStageMode: string;
-  miniStageRunning: string;
-  miniStageTooltip: string;
-  miniStageStageTitle: string;
-  miniStageStageDesc: string;
-  miniStageLimitNote: string;
-  miniStageRecall: string;
-  miniStageBgTheme: string;
-  miniStageBgDark: string;
-  miniStageBgChroma: string;
-  miniStageResetView: string;
-  toastMiniStageOpened: string;
-  toastMiniStageClosed: string;
-  toastMiniStageFailed: string;
   // Param groups
   paramGroups: Record<ParamGroupId, string>;
   // Expressions
   exprNames: Record<string, string>;
+  // Characters
+  charNames: Record<StudioCharacter['id'], { name: string; studioTitle: string }>;
   // Params
   paramLabels: Record<ParamId, string>;
 }
@@ -298,8 +164,6 @@ const ZH_CN: TranslationDict = {
   trackingMode: '追踪模式',
   modeCursor: '光标跟随',
   modeCursorShort: '跟随',
-  modeGyro: '陀螺仪重力',
-  modeGyroShort: '重力',
   modeDemo: '演示',
   modeWebcam: '面捕',
   modeManual: '手动',
@@ -311,29 +175,11 @@ const ZH_CN: TranslationDict = {
   bgDark: '暗夜',
   bgTransparent: '透明',
   bgChroma: '绿幕',
-  bgImage: '图片',
-  uploadBg: '上传背景',
   switchBg: '切换背景',
-  music: '音乐',
-  musicDefault: '默认音乐',
-  musicCustom: '自定义音乐',
-  musicUpload: '上传音乐',
-  musicOff: '关闭',
-  musicPromptTitle: '开启背景音乐？',
-  musicPromptBody: '默认音乐会循环播放，可以随时在工具栏关掉。',
-  musicPromptOn: '开启',
-  musicPromptOff: '暂不',
-  qqSupportTitle: '官方问题解决群',
-  qqSupportBody: 'QQ 群是唯一官方支持渠道。遇到问题请直接加群，不要在别处空等。',
-  qqSupportJoin: '加入 QQ 群',
-  qqSupportLater: '先看看',
   recenter: '居中',
   zoomIn: '放大画布',
   zoomOut: '缩小画布',
   mobileToolbar: '移动端工具栏',
-  moreTools: '更多',
-  hideChrome: '关闭全部控件',
-  showChrome: '打开全部控件',
   expressions: '表情',
   expressionsTitle: '表情与口型',
   vowels: '口型',
@@ -359,24 +205,6 @@ const ZH_CN: TranslationDict = {
   smoothing: '平滑度',
   headGain: '头部增益',
   exprGain: '表情增益',
-  sourceWebcam: '摄像头',
-  sourceIphoneVts: 'iPhone VTS',
-  iphoneIpLabel: 'iPhone 局域网 IP',
-  iphoneIpPlaceholder: '例如 192.168.1.105',
-  iphoneConnecting: '正在连接...',
-  iphoneConnect: '连接 iPhone 面捕',
-  iphoneDisconnect: '断开 iPhone',
-  iphoneWaitingData: '等待 iPhone 数据 (点此断开)',
-  copyObsUrl: '复制 OBS 透明源链接',
-  iphoneBridgeLocalOnly: 'iPhone UDP 桥接需在本地运行 npm run dev / preview 使用',
-  toastIphoneNeedIp: '请先输入 iPhone 局域网 IP',
-  toastIphoneInvalidIp: '请输入有效的 IPv4 地址（例如 192.168.1.105）',
-  toastIphoneRequested: '已请求 iPhone 面捕，请保持 VTube Studio 在前台',
-  toastIphoneDisconnected: '已断开 iPhone 面捕',
-  toastIphoneConnectFailed: '连接 iPhone 失败',
-  toastObsUrlCopied: '已复制 OBS 透明源链接',
-  shareLink: '分享',
-  toastShareCopied: '链接已复制',
   controlPanel: '控制面板',
   closePanel: '收起面板',
   tabParams: '参数',
@@ -403,8 +231,6 @@ const ZH_CN: TranslationDict = {
   eyeJelly: '果冻眼',
   clothIntensity: '布料裙摆',
   earBounce: '头饰弹性',
-  bustIntensity: '乳摇强度',
-  bustSoftness: '乳摇柔软度',
   breathSpeed: '呼吸速率',
   blinkInterval: '眨眼间隔',
   maskBadge: '蒙版',
@@ -422,107 +248,17 @@ const ZH_CN: TranslationDict = {
   toastSnapshotSaved: '快照已保存',
   toastExported: '已导出 rig.json',
   toastViewReset: '视角已居中',
-  toastGyroOn: '陀螺仪重力感应已开启（双击居中校准）',
-  toastGyroOff: '已关闭陀螺仪重力感应',
-  toastGyroCalibrated: '已校准当前握持姿态',
-  toastGyroDenied: '未获得设备方向权限，请在系统设置中允许访问动作与方向',
-  toastGyroUnsupported: '当前设备未检测到陀螺仪或重力传感器',
-  toastGyroHttpsRequired: '陀螺仪重力感应需要在 HTTPS 安全上下文中使用',
   guideTitle: '探索 LangCore 语核',
   guideDesc: '了解语核酱背后的 AI 生态与产品',
-  guideCta: '语核',
+  guideCta: '去看看',
   guideDismiss: '关闭引导',
-  guideDontShow: '下次不再弹出',
-  tourSkip: '跳过',
-  tourNext: '下一步',
-  tourDone: '完成',
-  tourReplay: '界面导览',
-  tourHeaderTitle: '顶栏',
-  tourHeaderBody: '切换角色、换背景和音乐、分享和主题都在这里。等你来 🍌 可以把角色做到这个胶囊里。',
-  tourDockTitle: '表情与面捕',
-  tourDockBody: '选表情、口型，以及打开摄像头或 iPhone 面捕。',
-  tourStageTitle: '舞台',
-  tourStageBody: '拖动平移，滚轮缩放。角色会跟着光标或面捕动。',
-  tourInspectorTitle: '检查器',
-  tourInspectorBody: '精调参数、图层、物理和朗读。',
-  tourHudTitle: '底部操作',
-  tourHudBody: '切换跟随 / 演示 / 面捕 / 手动，以及撤销、缩放和居中。',
-  tourWorkshopTitle: '创意工坊',
-  tourWorkshopBody: '用这个仓库做出的角色。点进去可以投稿，展位先到先得。',
-  tourTabsTitle: '底部面板',
-  tourTabsBody: '表情、面捕、说话、参数、图层和物理都从这里打开。',
-  onlineCount: '{n} 人在线',
   xPostLabel: '推文',
   xPostTooltip: '前往 X (Twitter) 查看讨论',
-  biliLabel: 'B站',
-  biliTooltip: '前往 Bilibili 观看演示视频',
-  qqLabel: 'QQ群',
-  qqTooltip: '加入 langcore-live2d-studio 交流群',
-  discordLabel: 'Discord',
-  discordTooltip: '加入 Discord',
   githubTooltip: '查看 GitHub 开源仓库',
   previewLayer: '放大预览图层',
   previewBackdrop: '切换底色',
   downloadPng: '下载 PNG',
   fitView: '适配',
-  switchCharacter: '切换角色',
-  characterRoster: '角色列表',
-  characterActive: '当前',
-  characterSwitched: '已切换至',
-  characterNoLedHint: '该角色无霓虹灯效部件',
-  commandPalette: '命令面板',
-  commandSearchPlaceholder: '搜索操作、表情、角色或参数…',
-  commandEmpty: '未找到匹配的命令',
-  commandHint: '按 ⌘K / Ctrl+K 打开命令面板',
-  commandGroupActions: '快捷操作',
-  commandGroupCharacters: '角色切换',
-  commandGroupExpressions: '表情预设',
-  commandGroupModes: '追踪模式',
-  undo: '撤销',
-  redo: '重做',
-  toastUndone: '已撤销',
-  toastRedone: '已重做',
-  nothingToUndo: '暂无可撤销操作',
-  nothingToRedo: '暂无可重做操作',
-  contextHintTitle: '提示',
-  contextHintCursor: '移动光标引导视线与头部，拖拽画布平移、滚轮缩放',
-  contextHintManual: '在右侧面板精调参数',
-  contextHintDemo: '正在自动演示呼吸、视线游移与微表情',
-  contextHintWebcam: '纯本地面捕与音捕，视频流仅在浏览器内处理',
-  contextHintCharacter: '支持实时热切换角色并自动匹配专属物理效果',
-  petMode: '桌宠',
-  petRunning: '桌宠运行中',
-  petStageTitle: '桌宠正在桌面运行',
-  petStageDesc: '左侧面捕、表情、语音和右侧参数面板仍可实时遥控桌宠，主画布已暂停以节省显卡占用。',
-  petRecall: '召回主舞台',
-  petShow: '显示桌宠',
-  petHide: '隐藏桌宠',
-  petLock: '锁定鼠标穿透',
-  petUnlock: '解锁穿透',
-  petResetSize: '重置位置与大小',
-  petSwitchChar: '切换角色',
-  petResizeHint: '拖动等比调整大小（也可滚轮缩放）',
-  petTrackingActive: '桌宠端面捕中',
-  petLockedBadge: '已锁定穿透',
-  petHiddenBadge: '已隐藏',
-  toastPetOpened: '桌宠已弹出到桌面',
-  toastPetClosed: '桌宠已召回主舞台',
-  toastPetFailed: '桌宠启动失败',
-  toastPetElectronMissing: '未检测到本地 Electron 运行时，请先执行 npm install',
-  miniStageMode: '置顶小窗',
-  miniStageRunning: '小窗运行中',
-  miniStageTooltip: '弹出浏览器置顶小窗（Chrome/Edge Document PiP，带系统标题栏且不透明）',
-  miniStageStageTitle: '置顶小窗正在运行',
-  miniStageStageDesc: '主画布已暂停渲染以节省显卡占用，左侧表情、面捕、语音和右侧参数面板仍可实时同步控制小窗。',
-  miniStageLimitNote: '浏览器置顶小窗带系统标题栏、矩形不透明，不支持鼠标穿透或预设屏幕坐标；关闭当前标签页会同时关闭小窗。',
-  miniStageRecall: '召回主舞台',
-  miniStageBgTheme: '随主题',
-  miniStageBgDark: '暗夜',
-  miniStageBgChroma: '绿幕',
-  miniStageResetView: '居中视角（双击画布）',
-  toastMiniStageOpened: '置顶小窗已弹出',
-  toastMiniStageClosed: '置顶小窗已召回主舞台',
-  toastMiniStageFailed: '无法打开置顶小窗',
   paramGroups: {
     head: '头部',
     eyes: '眼部',
@@ -540,6 +276,9 @@ const ZH_CN: TranslationDict = {
     shy: '鼓腮害羞',
     surprised: '星芒惊喜',
     smug: '得意坏笑',
+  },
+  charNames: {
+    custom: { name: '我的角色', studioTitle: 'Live2D VTuber Window' },
   },
   paramLabels: {
     ParamAngleX: '左右转 (X)',
@@ -584,9 +323,6 @@ const ZH_CN: TranslationDict = {
     ParamLashWiggle: '睫毛微颤',
     ParamSkirtSway: '裙摆物理',
     ParamRibbonSway: '飘带物理',
-    ParamTailSway: '鲸鱼尾摆',
-    ParamBustX: '胸部左右摇',
-    ParamBustY: '胸部上下摇',
   },
 };
 
@@ -594,8 +330,6 @@ const ZH_TW: TranslationDict = {
   trackingMode: '追蹤模式',
   modeCursor: '游標跟隨',
   modeCursorShort: '跟隨',
-  modeGyro: '陀螺儀重力',
-  modeGyroShort: '重力',
   modeDemo: '展示',
   modeWebcam: '面捕',
   modeManual: '手動',
@@ -607,29 +341,11 @@ const ZH_TW: TranslationDict = {
   bgDark: '暗夜',
   bgTransparent: '透明',
   bgChroma: '綠幕',
-  bgImage: '圖片',
-  uploadBg: '上傳背景',
   switchBg: '切換背景',
-  music: '音樂',
-  musicDefault: '預設音樂',
-  musicCustom: '自訂音樂',
-  musicUpload: '上傳音樂',
-  musicOff: '關閉',
-  musicPromptTitle: '開啟背景音樂？',
-  musicPromptBody: '預設音樂會循環播放，可以隨時在工具列關掉。',
-  musicPromptOn: '開啟',
-  musicPromptOff: '暫不',
-  qqSupportTitle: '官方問題排除群',
-  qqSupportBody: 'QQ 群是唯一官方支援管道。遇到問題請直接加群，不要在別處空等。',
-  qqSupportJoin: '加入 QQ 群',
-  qqSupportLater: '先看看',
   recenter: '置中',
   zoomIn: '放大畫布',
   zoomOut: '縮小畫布',
   mobileToolbar: '行動版工具列',
-  moreTools: '更多',
-  hideChrome: '關閉全部控件',
-  showChrome: '打開全部控件',
   expressions: '表情',
   expressionsTitle: '表情與口型',
   vowels: '口型',
@@ -655,24 +371,6 @@ const ZH_TW: TranslationDict = {
   smoothing: '平滑度',
   headGain: '頭部增益',
   exprGain: '表情增益',
-  sourceWebcam: '攝影機',
-  sourceIphoneVts: 'iPhone VTS',
-  iphoneIpLabel: 'iPhone 區域網路 IP',
-  iphoneIpPlaceholder: '例如 192.168.1.105',
-  iphoneConnecting: '連線中...',
-  iphoneConnect: '連線 iPhone 面捕',
-  iphoneDisconnect: '中斷 iPhone',
-  iphoneWaitingData: '等待 iPhone 資料 (點此中斷)',
-  copyObsUrl: '複製 OBS 透明來源連結',
-  iphoneBridgeLocalOnly: 'iPhone UDP 橋接需在本地執行 npm run dev / preview 使用',
-  toastIphoneNeedIp: '請先輸入 iPhone 區域網路 IP',
-  toastIphoneInvalidIp: '請輸入有效的 IPv4 位址（例如 192.168.1.105）',
-  toastIphoneRequested: '已請求 iPhone 面捕，請保持 VTube Studio 在前景',
-  toastIphoneDisconnected: '已中斷 iPhone 面捕',
-  toastIphoneConnectFailed: '連線 iPhone 失敗',
-  toastObsUrlCopied: '已複製 OBS 透明來源連結',
-  shareLink: '分享',
-  toastShareCopied: '連結已複製',
   controlPanel: '控制面板',
   closePanel: '收合面板',
   tabParams: '參數',
@@ -699,8 +397,6 @@ const ZH_TW: TranslationDict = {
   eyeJelly: '果凍眼',
   clothIntensity: '布料裙襬',
   earBounce: '頭飾彈性',
-  bustIntensity: '乳搖強度',
-  bustSoftness: '乳搖柔軟度',
   breathSpeed: '呼吸速率',
   blinkInterval: '眨眼間隔',
   maskBadge: '遮罩',
@@ -718,107 +414,17 @@ const ZH_TW: TranslationDict = {
   toastSnapshotSaved: '快照已儲存',
   toastExported: '已匯出 rig.json',
   toastViewReset: '視角已置中',
-  toastGyroOn: '陀螺儀重力感應已開啟（雙擊置中校準）',
-  toastGyroOff: '已關閉陀螺儀重力感應',
-  toastGyroCalibrated: '已校準目前握持姿態',
-  toastGyroDenied: '未取得裝置方向權限，請在系統設定中允許存取動作與方向',
-  toastGyroUnsupported: '目前裝置未偵測到陀螺儀或重力感測器',
-  toastGyroHttpsRequired: '陀螺儀重力感應需要在 HTTPS 安全環境中使用',
   guideTitle: '探索 LangCore 語核',
   guideDesc: '了解語核醬背後的 AI 生態與產品',
-  guideCta: '語核',
+  guideCta: '去看看',
   guideDismiss: '關閉引導',
-  guideDontShow: '下次不再彈出',
-  tourSkip: '跳過',
-  tourNext: '下一步',
-  tourDone: '完成',
-  tourReplay: '介面導覽',
-  tourHeaderTitle: '頂欄',
-  tourHeaderBody: '切換角色、換背景和音樂、分享和主題都在這裡。等你來 🍌 可以把角色做到這個膠囊裡。',
-  tourDockTitle: '表情與面捕',
-  tourDockBody: '選表情、口型，以及打開攝影機或 iPhone 面捕。',
-  tourStageTitle: '舞台',
-  tourStageBody: '拖曳平移，滾輪縮放。角色會跟著游標或面捕動。',
-  tourInspectorTitle: '檢查器',
-  tourInspectorBody: '精調參數、圖層、物理和朗讀。',
-  tourHudTitle: '底部操作',
-  tourHudBody: '切換跟隨 / 展示 / 面捕 / 手動，以及復原、縮放和置中。',
-  tourWorkshopTitle: '創意工坊',
-  tourWorkshopBody: '用這個倉庫做出的角色。點進去可以投稿，展位先到先得。',
-  tourTabsTitle: '底部面板',
-  tourTabsBody: '表情、面捕、說話、參數、圖層和物理都從這裡打開。',
-  onlineCount: '{n} 人在線',
   xPostLabel: '貼文',
   xPostTooltip: '前往 X (Twitter) 查看討論',
-  biliLabel: 'B站',
-  biliTooltip: '前往 Bilibili 觀看演示影片',
-  qqLabel: 'QQ群',
-  qqTooltip: '加入 langcore-live2d-studio 交流群',
-  discordLabel: 'Discord',
-  discordTooltip: '加入 Discord',
   githubTooltip: '查看 GitHub 開源倉庫',
   previewLayer: '放大預覽圖層',
   previewBackdrop: '切換底色',
   downloadPng: '下載 PNG',
   fitView: '適配',
-  switchCharacter: '切換角色',
-  characterRoster: '角色列表',
-  characterActive: '目前',
-  characterSwitched: '已切換至',
-  characterNoLedHint: '此角色無霓虹燈效部件',
-  commandPalette: '命令面板',
-  commandSearchPlaceholder: '搜尋操作、表情、角色或參數…',
-  commandEmpty: '找不到相符的命令',
-  commandHint: '按 ⌘K / Ctrl+K 開啟命令面板',
-  commandGroupActions: '快捷操作',
-  commandGroupCharacters: '角色切換',
-  commandGroupExpressions: '表情預設',
-  commandGroupModes: '追蹤模式',
-  undo: '復原',
-  redo: '重做',
-  toastUndone: '已復原',
-  toastRedone: '已重做',
-  nothingToUndo: '暫無可復原操作',
-  nothingToRedo: '暫無可重做操作',
-  contextHintTitle: '提示',
-  contextHintCursor: '移動游標引導視線與頭部，拖曳畫布平移、滾輪縮放',
-  contextHintManual: '在右側面板微調參數',
-  contextHintDemo: '正在自動展示呼吸、視線游移與微表情',
-  contextHintWebcam: '純本機面捕與音捕，視訊串流僅在瀏覽器內處理',
-  contextHintCharacter: '支援即時熱切換角色並自動匹配專屬物理效果',
-  petMode: '桌寵',
-  petRunning: '桌寵執行中',
-  petStageTitle: '桌寵正在桌面執行',
-  petStageDesc: '左側表情、面捕、語音與右側參數面板仍可即時遙控桌寵，主畫布已暫停以節省顯示卡資源。',
-  petRecall: '召回主舞台',
-  petShow: '顯示桌寵',
-  petHide: '隱藏桌寵',
-  petLock: '鎖定滑鼠穿透',
-  petUnlock: '解鎖穿透',
-  petResetSize: '重設位置與大小',
-  petSwitchChar: '切換角色',
-  petResizeHint: '拖曳等比縮放（亦支援滾輪縮放）',
-  petTrackingActive: '桌寵端面捕中',
-  petLockedBadge: '已鎖定穿透',
-  petHiddenBadge: '已隱藏',
-  toastPetOpened: '桌寵已彈出至桌面',
-  toastPetClosed: '桌寵已召回主舞台',
-  toastPetFailed: '桌寵啟動失敗',
-  toastPetElectronMissing: '未偵測到本機 Electron 執行環境，請先執行 npm install',
-  miniStageMode: '置頂小窗',
-  miniStageRunning: '小窗執行中',
-  miniStageTooltip: '彈出瀏覽器置頂小窗（Chrome/Edge Document PiP，含系統標題列且不透明）',
-  miniStageStageTitle: '置頂小窗正在執行',
-  miniStageStageDesc: '主畫布已暫停算圖以節省顯示卡資源，左側表情、面捕、語音與右側參數面板仍可即時同步控制小窗。',
-  miniStageLimitNote: '瀏覽器置頂小窗帶有系統標題列、矩形不透明，不支援滑鼠穿透或指定螢幕座標；關閉目前分頁將同時關閉小窗。',
-  miniStageRecall: '召回主舞台',
-  miniStageBgTheme: '隨主題',
-  miniStageBgDark: '暗夜',
-  miniStageBgChroma: '綠幕',
-  miniStageResetView: '置中視角（連點畫布）',
-  toastMiniStageOpened: '置頂小窗已彈出',
-  toastMiniStageClosed: '置頂小窗已召回主舞台',
-  toastMiniStageFailed: '無法開啟置頂小窗',
   paramGroups: {
     head: '頭部',
     eyes: '眼部',
@@ -836,6 +442,9 @@ const ZH_TW: TranslationDict = {
     shy: '鼓腮害羞',
     surprised: '星芒驚喜',
     smug: '得意壞笑',
+  },
+  charNames: {
+    custom: { name: '我的角色', studioTitle: 'Live2D VTuber Window' },
   },
   paramLabels: {
     ParamAngleX: '左右轉 (X)',
@@ -880,9 +489,6 @@ const ZH_TW: TranslationDict = {
     ParamLashWiggle: '睫毛微顫',
     ParamSkirtSway: '裙襬物理',
     ParamRibbonSway: '飄帶物理',
-    ParamTailSway: '鯨魚尾擺',
-    ParamBustX: '胸部左右搖',
-    ParamBustY: '胸部上下搖',
   },
 };
 
@@ -890,8 +496,6 @@ const EN: TranslationDict = {
   trackingMode: 'Tracking mode',
   modeCursor: 'Follow',
   modeCursorShort: 'Follow',
-  modeGyro: 'Gyroscope',
-  modeGyroShort: 'Gyro',
   modeDemo: 'Demo',
   modeWebcam: 'Track',
   modeManual: 'Manual',
@@ -903,29 +507,11 @@ const EN: TranslationDict = {
   bgDark: 'Dark',
   bgTransparent: 'Alpha',
   bgChroma: 'Green',
-  bgImage: 'Image',
-  uploadBg: 'Upload background',
   switchBg: 'Background',
-  music: 'Music',
-  musicDefault: 'Default music',
-  musicCustom: 'Custom music',
-  musicUpload: 'Upload music',
-  musicOff: 'Off',
-  musicPromptTitle: 'Play background music?',
-  musicPromptBody: 'The default track loops. You can turn it off from the toolbar anytime.',
-  musicPromptOn: 'Play',
-  musicPromptOff: 'Not now',
-  qqSupportTitle: 'Official support group',
-  qqSupportBody: 'The QQ group is the only official place for help. Join it if something breaks — don’t wait around elsewhere.',
-  qqSupportJoin: 'Join QQ group',
-  qqSupportLater: 'Later',
   recenter: 'Reset',
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
   mobileToolbar: 'Mobile toolbar',
-  moreTools: 'More',
-  hideChrome: 'Hide all controls',
-  showChrome: 'Show all controls',
   expressions: 'Expressions',
   expressionsTitle: 'Expressions & Lips',
   vowels: 'Vowels',
@@ -951,24 +537,6 @@ const EN: TranslationDict = {
   smoothing: 'Smoothing',
   headGain: 'Head Gain',
   exprGain: 'Expr Gain',
-  sourceWebcam: 'Webcam',
-  sourceIphoneVts: 'iPhone VTS',
-  iphoneIpLabel: 'iPhone LAN IP',
-  iphoneIpPlaceholder: 'e.g. 192.168.1.105',
-  iphoneConnecting: 'Connecting...',
-  iphoneConnect: 'Connect iPhone',
-  iphoneDisconnect: 'Disconnect',
-  iphoneWaitingData: 'Waiting for iPhone (Stop)',
-  copyObsUrl: 'Copy OBS Transparent URL',
-  iphoneBridgeLocalOnly: 'iPhone UDP bridge requires running locally via npm run dev / preview',
-  toastIphoneNeedIp: 'Enter your iPhone LAN IP first',
-  toastIphoneInvalidIp: 'Enter a valid IPv4 address (e.g. 192.168.1.105)',
-  toastIphoneRequested: 'Requested iPhone stream — keep VTube Studio open',
-  toastIphoneDisconnected: 'iPhone disconnected',
-  toastIphoneConnectFailed: 'Failed to connect to iPhone',
-  toastObsUrlCopied: 'OBS transparent URL copied',
-  shareLink: 'Share',
-  toastShareCopied: 'Link copied',
   controlPanel: 'Control panel',
   closePanel: 'Close panel',
   tabParams: 'Params',
@@ -995,8 +563,6 @@ const EN: TranslationDict = {
   eyeJelly: 'Eye Jelly',
   clothIntensity: 'Cloth Sway',
   earBounce: 'Acc Bounce',
-  bustIntensity: 'Bust Physics',
-  bustSoftness: 'Bust Softness',
   breathSpeed: 'Breath Rate',
   blinkInterval: 'Blink Interval',
   maskBadge: 'Mask',
@@ -1014,107 +580,17 @@ const EN: TranslationDict = {
   toastSnapshotSaved: 'Snapshot saved',
   toastExported: 'Exported rig.json',
   toastViewReset: 'View recentered',
-  toastGyroOn: 'Gyroscope & gravity enabled (double-tap to recenter)',
-  toastGyroOff: 'Gyroscope & gravity disabled',
-  toastGyroCalibrated: 'Holding posture recalibrated',
-  toastGyroDenied: 'Motion & orientation permission denied',
-  toastGyroUnsupported: 'No gyroscope or gravity sensor detected on this device',
-  toastGyroHttpsRequired: 'Gyroscope & gravity require an HTTPS secure context',
   guideTitle: 'Discover LangCore',
   guideDesc: 'Explore the AI ecosystem behind her',
-  guideCta: 'LangCore',
+  guideCta: 'Visit',
   guideDismiss: 'Dismiss',
-  guideDontShow: "Don't show again",
-  tourSkip: 'Skip',
-  tourNext: 'Next',
-  tourDone: 'Done',
-  tourReplay: 'Tour the studio',
-  tourHeaderTitle: 'Top bar',
-  tourHeaderBody: 'Switch characters, background, music, share, and theme here. You next 🍌 is how a character can join this capsule.',
-  tourDockTitle: 'Expressions and tracking',
-  tourDockBody: 'Pick expressions and vowels, or turn on the camera / iPhone tracker.',
-  tourStageTitle: 'Stage',
-  tourStageBody: 'Drag to pan, scroll to zoom. The character follows the cursor or your face.',
-  tourInspectorTitle: 'Inspector',
-  tourInspectorBody: 'Fine-tune parameters, layers, physics, and speech.',
-  tourHudTitle: 'Bottom controls',
-  tourHudBody: 'Switch Follow / Demo / Track / Manual, then undo, zoom, and recenter.',
-  tourWorkshopTitle: 'Workshop',
-  tourWorkshopBody: 'Characters made with this repo. Open it to submit. The gallery slot is first come, first served.',
-  tourTabsTitle: 'Bottom dock',
-  tourTabsBody: 'Expressions, tracking, speech, parameters, layers, and physics open from here.',
-  onlineCount: '{n} online',
   xPostLabel: 'X Post',
   xPostTooltip: 'View post on X (Twitter)',
-  biliLabel: 'Bili',
-  biliTooltip: 'Watch the demo on Bilibili',
-  qqLabel: 'QQ',
-  qqTooltip: 'Join the langcore-live2d-studio QQ group',
-  discordLabel: 'Discord',
-  discordTooltip: 'Join the Discord server',
   githubTooltip: 'View GitHub Repository',
   previewLayer: 'Inspect Layer',
   previewBackdrop: 'Backdrop',
   downloadPng: 'Download PNG',
   fitView: 'Fit',
-  switchCharacter: 'Switch Character',
-  characterRoster: 'Characters',
-  characterActive: 'Active',
-  characterSwitched: 'Switched to',
-  characterNoLedHint: 'This character has no LED accessory',
-  commandPalette: 'Command Palette',
-  commandSearchPlaceholder: 'Search actions, expressions, characters, or params…',
-  commandEmpty: 'No matching commands found',
-  commandHint: 'Press ⌘K / Ctrl+K for Command Palette',
-  commandGroupActions: 'Actions',
-  commandGroupCharacters: 'Characters',
-  commandGroupExpressions: 'Expressions',
-  commandGroupModes: 'Tracking Modes',
-  undo: 'Undo',
-  redo: 'Redo',
-  toastUndone: 'Undone',
-  toastRedone: 'Redone',
-  nothingToUndo: 'Nothing to undo',
-  nothingToRedo: 'Nothing to redo',
-  contextHintTitle: 'Studio Tip',
-  contextHintCursor: 'Move cursor to guide gaze & head; drag canvas to pan, scroll to zoom',
-  contextHintManual: 'Fine-tune sliders on the right',
-  contextHintDemo: 'Auto-playing idle breathing, gaze drift & subtle expressions',
-  contextHintWebcam: 'Local face & audio tracking — video never leaves your browser',
-  contextHintCharacter: 'Hot-swap characters with tailored physics rigs',
-  petMode: 'Desktop Pet',
-  petRunning: 'Pet Active',
-  petStageTitle: 'Desktop Pet Is Running',
-  petStageDesc: 'Studio rendering is paused to save GPU. Expressions, tracking, speech, and sliders still control the floating pet live.',
-  petRecall: 'Recall to Studio',
-  petShow: 'Show Pet',
-  petHide: 'Hide Pet',
-  petLock: 'Lock Click-Through',
-  petUnlock: 'Unlock Passthrough',
-  petResetSize: 'Reset Size & Position',
-  petSwitchChar: 'Switch Character',
-  petResizeHint: 'Drag to resize proportionally (or scroll wheel)',
-  petTrackingActive: 'Pet Face Tracking Active',
-  petLockedBadge: 'Click-Through Locked',
-  petHiddenBadge: 'Hidden',
-  toastPetOpened: 'Desktop Pet launched',
-  toastPetClosed: 'Desktop Pet recalled to Studio',
-  toastPetFailed: 'Failed to launch Desktop Pet',
-  toastPetElectronMissing: 'Local Electron runtime not found. Please run npm install.',
-  miniStageMode: 'Mini Stage',
-  miniStageRunning: 'Mini Active',
-  miniStageTooltip: 'Pop out an always-on-top Mini Stage (Chrome/Edge Document PiP with standard opaque window frame)',
-  miniStageStageTitle: 'Mini Stage Is Running',
-  miniStageStageDesc: 'Main stage rendering is paused to save GPU. Expressions, face tracking, speech, and sliders still sync to the Mini Stage live.',
-  miniStageLimitNote: 'Browser PiP windows use a standard opaque title bar and do not support click-through or preset screen coordinates. Closing this tab will also close the Mini Stage.',
-  miniStageRecall: 'Recall to Studio',
-  miniStageBgTheme: 'Theme',
-  miniStageBgDark: 'Dark',
-  miniStageBgChroma: 'Chroma',
-  miniStageResetView: 'Recenter view (double-click)',
-  toastMiniStageOpened: 'Mini Stage opened',
-  toastMiniStageClosed: 'Mini Stage recalled to Studio',
-  toastMiniStageFailed: 'Failed to open Mini Stage',
   paramGroups: {
     head: 'Head',
     eyes: 'Eyes',
@@ -1132,6 +608,9 @@ const EN: TranslationDict = {
     shy: 'Shy Pout',
     surprised: 'Starry',
     smug: 'Smug',
+  },
+  charNames: {
+    custom: { name: 'My Character', studioTitle: 'Live2D VTuber Window' },
   },
   paramLabels: {
     ParamAngleX: 'Head Yaw (X)',
@@ -1176,9 +655,6 @@ const EN: TranslationDict = {
     ParamLashWiggle: 'Lash Wiggle',
     ParamSkirtSway: 'Skirt Sway',
     ParamRibbonSway: 'Ribbon Sway',
-    ParamTailSway: 'Whale Tail',
-    ParamBustX: 'Bust Sway',
-    ParamBustY: 'Bust Bounce',
   },
 };
 
@@ -1186,8 +662,6 @@ const JA: TranslationDict = {
   trackingMode: 'トラッキングモード',
   modeCursor: 'カーソル追従',
   modeCursorShort: '追従',
-  modeGyro: 'ジャイロ',
-  modeGyroShort: 'ジャイロ',
   modeDemo: 'デモ',
   modeWebcam: 'トラッキング',
   modeManual: '手動',
@@ -1199,29 +673,11 @@ const JA: TranslationDict = {
   bgDark: 'ダーク',
   bgTransparent: '透過',
   bgChroma: 'クロマ',
-  bgImage: '画像',
-  uploadBg: '背景をアップロード',
   switchBg: '背景切替',
-  music: '音楽',
-  musicDefault: 'デフォルト',
-  musicCustom: 'カスタム',
-  musicUpload: '音楽をアップロード',
-  musicOff: 'オフ',
-  musicPromptTitle: 'BGMを再生しますか？',
-  musicPromptBody: 'デフォルトの曲がループします。ツールバーからいつでも止められます。',
-  musicPromptOn: '再生',
-  musicPromptOff: 'あとで',
-  qqSupportTitle: '公式サポートグループ',
-  qqSupportBody: 'QQ グループが唯一の公式サポートです。困ったらそこで聞いてください。他の場所で待たないでください。',
-  qqSupportJoin: 'QQ グループに参加',
-  qqSupportLater: 'あとで',
   recenter: '中央',
   zoomIn: '拡大',
   zoomOut: '縮小',
   mobileToolbar: 'モバイルツールバー',
-  moreTools: 'その他',
-  hideChrome: 'コントロールを隠す',
-  showChrome: 'コントロールを表示',
   expressions: '表情',
   expressionsTitle: '表情・口形',
   vowels: '口形',
@@ -1247,24 +703,6 @@ const JA: TranslationDict = {
   smoothing: 'スムージング',
   headGain: '頭部ゲイン',
   exprGain: '表情ゲイン',
-  sourceWebcam: 'カメラ',
-  sourceIphoneVts: 'iPhone VTS',
-  iphoneIpLabel: 'iPhone LAN IP',
-  iphoneIpPlaceholder: '例: 192.168.1.105',
-  iphoneConnecting: '接続中...',
-  iphoneConnect: 'iPhone に接続',
-  iphoneDisconnect: '切断',
-  iphoneWaitingData: 'iPhone 待機中 (切断)',
-  copyObsUrl: 'OBS 透過 URL をコピー',
-  iphoneBridgeLocalOnly: 'iPhone UDP 連携はローカルの npm run dev / preview で利用できます',
-  toastIphoneNeedIp: '先に iPhone の LAN IP を入力してください',
-  toastIphoneInvalidIp: '有効な IPv4 アドレスを入力してください',
-  toastIphoneRequested: 'iPhone に要求しました（VTube Studio を前面に保持）',
-  toastIphoneDisconnected: 'iPhone 接続を解除しました',
-  toastIphoneConnectFailed: 'iPhone への接続に失敗しました',
-  toastObsUrlCopied: 'OBS 透過 URL をコピーしました',
-  shareLink: '共有',
-  toastShareCopied: 'リンクをコピーしました',
   controlPanel: 'コントロールパネル',
   closePanel: 'パネルを閉じる',
   tabParams: 'パラメータ',
@@ -1291,8 +729,6 @@ const JA: TranslationDict = {
   eyeJelly: '瞳ぷるぷる',
   clothIntensity: '衣装の揺れ',
   earBounce: '装飾の弾み',
-  bustIntensity: '胸揺れの強さ',
-  bustSoftness: '胸揺れの柔らかさ',
   breathSpeed: '呼吸速度',
   blinkInterval: 'まばたき間隔',
   maskBadge: 'マスク',
@@ -1310,107 +746,17 @@ const JA: TranslationDict = {
   toastSnapshotSaved: 'スナップショットを保存しました',
   toastExported: 'rig.json を出力しました',
   toastViewReset: '表示を中央に戻しました',
-  toastGyroOn: 'ジャイロ・重力センサーを有効にしました（ダブルタップで再調整）',
-  toastGyroOff: 'ジャイロ・重力センサーを無効にしました',
-  toastGyroCalibrated: '現在の端末姿勢を基準に設定しました',
-  toastGyroDenied: 'モーションと方向のアクセス許可が拒否されました',
-  toastGyroUnsupported: 'この端末ではジャイロ・重力センサーが検出されませんでした',
-  toastGyroHttpsRequired: 'ジャイロ・重力センサーの利用には HTTPS 環境が必要です',
   guideTitle: 'LangCore をチェック',
   guideDesc: '語核ちゃんの AI エコシステムを見る',
-  guideCta: 'LangCore',
+  guideCta: '公式サイトへ',
   guideDismiss: '閉じる',
-  guideDontShow: '次回から表示しない',
-  tourSkip: 'スキップ',
-  tourNext: '次へ',
-  tourDone: '完了',
-  tourReplay: 'スタジオ案内',
-  tourHeaderTitle: 'トップバー',
-  tourHeaderBody: 'キャラ切り替え、背景、音楽、共有、テーマはここ。次はあなた 🍌 でカプセルに載せられます。',
-  tourDockTitle: '表情とトラッキング',
-  tourDockBody: '表情と口形、カメラや iPhone の顔認識を開きます。',
-  tourStageTitle: 'ステージ',
-  tourStageBody: 'ドラッグで移動、ホイールで拡大。カーソルか顔に追従します。',
-  tourInspectorTitle: 'インスペクタ',
-  tourInspectorBody: 'パラメータ、レイヤー、物理、読み上げを調整します。',
-  tourHudTitle: '下部操作',
-  tourHudBody: '追従 / デモ / トラッキング / 手動の切替と、取り消し・拡大・中央寄せ。',
-  tourWorkshopTitle: '工房',
-  tourWorkshopBody: 'このリポジトリで作られたキャラ。開いて投稿できます。展示枠は先着順です。',
-  tourTabsTitle: '下部ドック',
-  tourTabsBody: '表情、トラッキング、読み上げ、パラメータ、レイヤー、物理はここから開きます。',
-  onlineCount: '{n} 人オンライン',
   xPostLabel: 'X 投稿',
   xPostTooltip: 'X (Twitter) で投稿を見る',
-  biliLabel: 'Bili',
-  biliTooltip: 'Bilibili でデモ動画を見る',
-  qqLabel: 'QQ',
-  qqTooltip: 'langcore-live2d-studio の QQ グループに参加',
-  discordLabel: 'Discord',
-  discordTooltip: 'Discord サーバーに参加',
   githubTooltip: 'GitHub リポジトリを見る',
   previewLayer: 'レイヤー拡大プレビュー',
   previewBackdrop: '背景切替',
   downloadPng: 'PNG 保存',
   fitView: '全体',
-  switchCharacter: 'キャラ切替',
-  characterRoster: 'キャラクター',
-  characterActive: '使用中',
-  characterSwitched: '切り替えました:',
-  characterNoLedHint: 'このキャラには発光パーツがありません',
-  commandPalette: 'コマンドパレット',
-  commandSearchPlaceholder: '操作・表情・キャラ・パラメータを検索…',
-  commandEmpty: '一致するコマンドがありません',
-  commandHint: '⌘K / Ctrl+K でコマンドパレットを開く',
-  commandGroupActions: 'クイック操作',
-  commandGroupCharacters: 'キャラ切替',
-  commandGroupExpressions: '表情プリセット',
-  commandGroupModes: 'トラッキングモード',
-  undo: '元に戻す',
-  redo: 'やり直す',
-  toastUndone: '元に戻しました',
-  toastRedone: 'やり直しました',
-  nothingToUndo: '元に戻せる操作はありません',
-  nothingToRedo: 'やり直せる操作はありません',
-  contextHintTitle: 'ヒント',
-  contextHintCursor: 'カーソルで視線と頭部を操作、ドラッグで移動、スクロールで拡大縮小',
-  contextHintManual: '右パネルでパラメータを微調整',
-  contextHintDemo: '呼吸・視線移動・自然な表情を自動再生中',
-  contextHintWebcam: 'ローカル顔認識・音声リップシンク対応（映像は端末内で処理）',
-  contextHintCharacter: 'キャラクターをリアルタイム切替＆専用物理を自動適用',
-  petMode: 'デスクトップ',
-  petRunning: 'ペット起動中',
-  petStageTitle: 'デスクトップペット実行中',
-  petStageDesc: 'GPU 負荷軽減のためメイン描画を一時停止しています。表情・トラッキング・音声・パラメータは引き続き同期されます。',
-  petRecall: 'スタジオに戻す',
-  petShow: 'ペットを表示',
-  petHide: 'ペットを隠す',
-  petLock: 'クリックスルー固定',
-  petUnlock: '固定解除',
-  petResetSize: '位置とサイズをリセット',
-  petSwitchChar: 'キャラ切替',
-  petResizeHint: 'ドラッグで比率固定リサイズ（ホイールでも拡大縮小）',
-  petTrackingActive: 'ペット側トラッキング中',
-  petLockedBadge: '透過ロック中',
-  petHiddenBadge: '非表示',
-  toastPetOpened: 'デスクトップペットを起動しました',
-  toastPetClosed: 'スタジオに戻しました',
-  toastPetFailed: 'デスクトップペットの起動に失敗しました',
-  toastPetElectronMissing: 'ローカル Electron が見つかりません。npm install を実行してください。',
-  miniStageMode: 'ミニ小窓',
-  miniStageRunning: '小窓起動中',
-  miniStageTooltip: '常に手前に表示されるミニ小窓を開きます（Chrome/Edge Document PiP・標準タイトルバー付き）',
-  miniStageStageTitle: 'ミニ小窓を実行中',
-  miniStageStageDesc: 'GPU 負荷軽減のためメイン描画を一時停止しています。表情・トラッキング・音声・パラメータは小窓へリアルタイム同期されます。',
-  miniStageLimitNote: 'ブラウザ仕様により標準タイトルバー付きの不透明な矩形ウィンドウとなり、クリックスルーや座標指定には非対応です。このタブを閉じると小窓も閉じます。',
-  miniStageRecall: 'スタジオに戻す',
-  miniStageBgTheme: 'テーマ',
-  miniStageBgDark: 'ダーク',
-  miniStageBgChroma: 'クロマ',
-  miniStageResetView: '中央に戻す（ダブルクリック）',
-  toastMiniStageOpened: 'ミニ小窓を開きました',
-  toastMiniStageClosed: 'ミニ小窓をスタジオに戻しました',
-  toastMiniStageFailed: 'ミニ小窓を開けませんでした',
   paramGroups: {
     head: '頭部',
     eyes: '目',
@@ -1428,6 +774,9 @@ const JA: TranslationDict = {
     shy: '照れ・ぷく顔',
     surprised: 'キラキラ',
     smug: 'ドヤ顔',
+  },
+  charNames: {
+    custom: { name: 'My Character', studioTitle: 'Live2D VTuber Window' },
   },
   paramLabels: {
     ParamAngleX: '角度 X',
@@ -1472,9 +821,6 @@ const JA: TranslationDict = {
     ParamLashWiggle: 'まつ毛揺れ',
     ParamSkirtSway: 'スカート揺れ',
     ParamRibbonSway: 'リボン揺れ',
-    ParamTailSway: 'クジラ尻尾',
-    ParamBustX: '胸の横揺れ',
-    ParamBustY: '胸の縦揺れ',
   },
 };
 
@@ -1482,8 +828,6 @@ const KO: TranslationDict = {
   trackingMode: '트래킹 모드',
   modeCursor: '커서 추적',
   modeCursorShort: '추적',
-  modeGyro: '자이로',
-  modeGyroShort: '자이로',
   modeDemo: '데모',
   modeWebcam: '페이스캠',
   modeManual: '수동',
@@ -1495,29 +839,11 @@ const KO: TranslationDict = {
   bgDark: '다크',
   bgTransparent: '투명',
   bgChroma: '크로마',
-  bgImage: '이미지',
-  uploadBg: '배경 업로드',
   switchBg: '배경 전환',
-  music: '음악',
-  musicDefault: '기본 음악',
-  musicCustom: '사용자 음악',
-  musicUpload: '음악 업로드',
-  musicOff: '끄기',
-  musicPromptTitle: '배경 음악을 켤까요?',
-  musicPromptBody: '기본 곡이 반복 재생됩니다. 도구 모음에서 언제든 끌 수 있습니다.',
-  musicPromptOn: '켜기',
-  musicPromptOff: '나중에',
-  qqSupportTitle: '공식 지원 그룹',
-  qqSupportBody: 'QQ 그룹이 유일한 공식 지원 창구입니다. 문제가 있으면 바로 가입해서 물어보세요.',
-  qqSupportJoin: 'QQ 그룹 가입',
-  qqSupportLater: '나중에',
   recenter: '중앙',
   zoomIn: '확대',
   zoomOut: '축소',
   mobileToolbar: '모바일 도구 모음',
-  moreTools: '더보기',
-  hideChrome: '컨트롤 모두 숨기기',
-  showChrome: '컨트롤 모두 표시',
   expressions: '표정',
   expressionsTitle: '표정 및 입모양',
   vowels: '입모양',
@@ -1543,24 +869,6 @@ const KO: TranslationDict = {
   smoothing: '부드러움',
   headGain: '머리 감도',
   exprGain: '표정 감도',
-  sourceWebcam: '웹캠',
-  sourceIphoneVts: 'iPhone VTS',
-  iphoneIpLabel: 'iPhone 로컬 IP',
-  iphoneIpPlaceholder: '예: 192.168.1.105',
-  iphoneConnecting: '연결 중...',
-  iphoneConnect: 'iPhone 연결',
-  iphoneDisconnect: '연결 해제',
-  iphoneWaitingData: 'iPhone 대기 중 (중지)',
-  copyObsUrl: 'OBS 투명 소스 URL 복사',
-  iphoneBridgeLocalOnly: 'iPhone UDP 브리지는 로컬 npm run dev / preview 실행 시 사용할 수 있습니다',
-  toastIphoneNeedIp: '먼저 iPhone 로컬 IP를 입력하세요',
-  toastIphoneInvalidIp: '유효한 IPv4 주소를 입력하세요',
-  toastIphoneRequested: 'iPhone 트래킹 요청됨 (VTube Studio 활성화 유지)',
-  toastIphoneDisconnected: 'iPhone 연결 해제됨',
-  toastIphoneConnectFailed: 'iPhone 연결 실패',
-  toastObsUrlCopied: 'OBS 투명 소스 URL 복사됨',
-  shareLink: '공유',
-  toastShareCopied: '링크를 복사했습니다',
   controlPanel: '제어 패널',
   closePanel: '패널 닫기',
   tabParams: '파라미터',
@@ -1587,8 +895,6 @@ const KO: TranslationDict = {
   eyeJelly: '눈동자 젤리',
   clothIntensity: '의상 흔들림',
   earBounce: '장식 탄성',
-  bustIntensity: '가슴 흔들림 강도',
-  bustSoftness: '가슴 흔들림 부드러움',
   breathSpeed: '호흡 속도',
   blinkInterval: '깜박임 간격',
   maskBadge: '마스크',
@@ -1606,107 +912,17 @@ const KO: TranslationDict = {
   toastSnapshotSaved: '스냅샷 저장됨',
   toastExported: 'rig.json 내보내기 완료',
   toastViewReset: '화면 중앙 정렬됨',
-  toastGyroOn: '자이로·중력 센서가 켜졌습니다 (두 번 탭하여 재보정)',
-  toastGyroOff: '자이로·중력 센서가 꺼졌습니다',
-  toastGyroCalibrated: '현재 기기 기울기를 기준 자세로 보정했습니다',
-  toastGyroDenied: '동작 및 방향 센서 권한이 거부되었습니다',
-  toastGyroUnsupported: '이 기기에서 자이로 또는 중력 센서를 찾을 수 없습니다',
-  toastGyroHttpsRequired: '자이로·중력 센서는 HTTPS 보안 환경에서 사용할 수 있습니다',
   guideTitle: 'LangCore 살펴보기',
   guideDesc: '랑코어 AI 생태계와 제품을 만나보세요',
-  guideCta: 'LangCore',
+  guideCta: '방문하기',
   guideDismiss: '닫기',
-  guideDontShow: '다시 표시하지 않기',
-  tourSkip: '건너뛰기',
-  tourNext: '다음',
-  tourDone: '완료',
-  tourReplay: '스튜디오 안내',
-  tourHeaderTitle: '상단 바',
-  tourHeaderBody: '캐릭터, 배경, 음악, 공유, 테마는 여기. 다음은 너 🍌 로 캡슐에 올릴 수 있습니다.',
-  tourDockTitle: '표정과 트래킹',
-  tourDockBody: '표정과 입 모양을 고르거나 카메라 / iPhone 트래킹을 켭니다.',
-  tourStageTitle: '스테이지',
-  tourStageBody: '드래그로 이동, 스크롤로 확대. 커서나 얼굴을 따라갑니다.',
-  tourInspectorTitle: '인스펙터',
-  tourInspectorBody: '파라미터, 레이어, 물리, 읽기를 조정합니다.',
-  tourHudTitle: '하단 조작',
-  tourHudBody: '추적 / 데모 / 페이스캠 / 수동과 실행 취소, 확대, 중앙 정렬.',
-  tourWorkshopTitle: '공방',
-  tourWorkshopBody: '이 저장소로 만든 캐릭터. 열어서 제출할 수 있습니다. 전시장은 선착순입니다.',
-  tourTabsTitle: '하단 독',
-  tourTabsBody: '표정, 트래킹, 말하기, 파라미터, 레이어, 물리는 여기서 엽니다.',
-  onlineCount: '{n}명 접속 중',
   xPostLabel: 'X 게시물',
   xPostTooltip: 'X (Twitter) 게시물 보기',
-  biliLabel: 'Bili',
-  biliTooltip: 'Bilibili에서 데모 영상 보기',
-  qqLabel: 'QQ',
-  qqTooltip: 'langcore-live2d-studio QQ 그룹 참여',
-  discordLabel: 'Discord',
-  discordTooltip: 'Discord 서버 참여',
   githubTooltip: 'GitHub 저장소 보기',
   previewLayer: '레이어 확대 미리보기',
   previewBackdrop: '배경 전환',
   downloadPng: 'PNG 저장',
   fitView: '맞춤',
-  switchCharacter: '캐릭터 전환',
-  characterRoster: '캐릭터 목록',
-  characterActive: '사용 중',
-  characterSwitched: '전환됨:',
-  characterNoLedHint: '이 캐릭터는 발광 파츠가 없습니다',
-  commandPalette: '명령 팔레트',
-  commandSearchPlaceholder: '작업, 표정, 캐릭터, 파라미터 검색…',
-  commandEmpty: '일치하는 명령이 없습니다',
-  commandHint: '⌘K / Ctrl+K로 명령 팔레트 열기',
-  commandGroupActions: '빠른 작업',
-  commandGroupCharacters: '캐릭터 전환',
-  commandGroupExpressions: '표정 프리셋',
-  commandGroupModes: '트래킹 모드',
-  undo: '실행 취소',
-  redo: '다시 실행',
-  toastUndone: '실행 취소됨',
-  toastRedone: '다시 실행됨',
-  nothingToUndo: '되돌릴 작업이 없습니다',
-  nothingToRedo: '다시 실행할 작업이 없습니다',
-  contextHintTitle: '팁',
-  contextHintCursor: '커서로 시선과 머리를 움직이고, 드래그로 이동, 휠로 확대/축소',
-  contextHintManual: '오른쪽 패널에서 파라미터를 미세 조정하세요',
-  contextHintDemo: '대기 호흡, 시선 이동 및 자연스러운 표정을 자동 재생 중입니다',
-  contextHintWebcam: '로컬 페이스 및 오디오 트래킹 — 영상은 브라우저 내에서만 처리됩니다',
-  contextHintCharacter: '캐릭터를 실시간 전환하고 전용 물리 효과를 자동 적용합니다',
-  petMode: '데스크톱 펫',
-  petRunning: '펫 실행 중',
-  petStageTitle: '데스크톱 펫이 실행 중입니다',
-  petStageDesc: 'GPU 절약을 위해 메인 캔버스가 일시 중지되었습니다. 표정·트래킹·음성·슬라이더로 펫을 실시간 제어할 수 있습니다.',
-  petRecall: '스튜디오로 복귀',
-  petShow: '펫 표시',
-  petHide: '펫 숨기기',
-  petLock: '클릭 투과 잠금',
-  petUnlock: '잠금 해제',
-  petResetSize: '위치 및 크기 초기화',
-  petSwitchChar: '캐릭터 전환',
-  petResizeHint: '드래그하여 비율 유지 크기 조절 (마우스 휠 지원)',
-  petTrackingActive: '펫 트래킹 활성',
-  petLockedBadge: '투과 잠금',
-  petHiddenBadge: '숨김',
-  toastPetOpened: '데스크톱 펫을 띄웠습니다',
-  toastPetClosed: '데스크톱 펫을 스튜디오로 복귀했습니다',
-  toastPetFailed: '데스크톱 펫 실행 실패',
-  toastPetElectronMissing: '로컬 Electron 런타임이 없습니다. npm install을 실행하세요.',
-  miniStageMode: '미니 소창',
-  miniStageRunning: '소창 실행 중',
-  miniStageTooltip: '항상 위 미니 소창 열기 (Chrome/Edge Document PiP, 기본 불투명 제목 표시줄 포함)',
-  miniStageStageTitle: '미니 소창이 실행 중입니다',
-  miniStageStageDesc: 'GPU 절약을 위해 메인 캔버스 렌더링이 일시 중지되었습니다. 표정·트래킹·음성·슬라이더가 소창에 실시간 동기화됩니다.',
-  miniStageLimitNote: '브라우저 PiP 창은 시스템 제목 표시줄이 있는 불투명 사각형이며 클릭 투과나 초기 좌표 지정이 불가합니다. 현재 탭을 닫으면 소창도 함께 닫힙니다.',
-  miniStageRecall: '스튜디오로 복귀',
-  miniStageBgTheme: '테마',
-  miniStageBgDark: '다크',
-  miniStageBgChroma: '크로마',
-  miniStageResetView: '중앙 정렬 (더블클릭)',
-  toastMiniStageOpened: '미니 소창이 열렸습니다',
-  toastMiniStageClosed: '미니 소창을 스튜디오로 복귀했습니다',
-  toastMiniStageFailed: '미니 소창을 열지 못했습니다',
   paramGroups: {
     head: '머리',
     eyes: '눈',
@@ -1724,6 +940,9 @@ const KO: TranslationDict = {
     shy: '볼빵빵',
     surprised: '반짝임',
     smug: '능글미소',
+  },
+  charNames: {
+    custom: { name: 'My Character', studioTitle: 'Live2D VTuber Window' },
   },
   paramLabels: {
     ParamAngleX: '고개 좌우 (X)',
@@ -1768,9 +987,6 @@ const KO: TranslationDict = {
     ParamLashWiggle: '속눈썹 떨림',
     ParamSkirtSway: '치마 흔들림',
     ParamRibbonSway: '리본 흔들림',
-    ParamTailSway: '고래 꼬리',
-    ParamBustX: '가슴 좌우 흔들림',
-    ParamBustY: '가슴 상하 흔들림',
   },
 };
 
@@ -1822,12 +1038,10 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (bg === 'studio') return t.bgStudio;
         if (bg === 'dark') return t.bgDark;
         if (bg === 'transparent') return t.bgTransparent;
-        if (bg === 'image') return t.bgImage;
         return t.bgChroma;
       },
       getModeLabel: (mode, compact = false) => {
         if (mode === 'cursor') return compact ? t.modeCursorShort : t.modeCursor;
-        if (mode === 'gyro') return compact ? t.modeGyroShort : t.modeGyro;
         if (mode === 'demo') return t.modeDemo;
         if (mode === 'webcam') return t.modeWebcam;
         return t.modeManual;

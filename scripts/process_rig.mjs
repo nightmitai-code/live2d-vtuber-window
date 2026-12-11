@@ -1,16 +1,10 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { PNG } from 'pngjs';
 
-const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC_DIR = process.env.RIG_SRC_DIR || process.argv[2] || '';
-if (!SRC_DIR) {
-  console.error('Usage: RIG_SRC_DIR=/path/to/nb3-assets node scripts/process_rig.mjs [srcDir] [outModelDir]');
-  process.exit(1);
-}
+const SRC_DIR = '/Users/xy/.gemini/antigravity/brain/a4857891-0f19-4aa5-9b91-0027efeb6835';
 const NB3_V3_DIR = path.join(SRC_DIR, 'scratch', 'nb3_v3');
-const OUT_MODEL_DIR = process.env.RIG_OUT_DIR || process.argv[3] || path.join(REPO_ROOT, 'public', 'model');
+const OUT_MODEL_DIR = '/Users/xy/Documents/live2d/public/model';
 const OUT_PARTS_DIR = path.join(OUT_MODEL_DIR, 'parts');
 const SCRATCH_DIR = path.join(SRC_DIR, 'scratch');
 
@@ -572,8 +566,6 @@ const manifest = {
   eyeLCenter: eyeL.center,
   eyeRCenter: eyeR.center,
   mouthCenter,
-  // Chest anchors for the local bust mesh-deform field (normalized like the pivots above).
-  bust: { left: [478 / W, 517 / H], right: [386 / W, 517 / H], radius: [46 / W, 46 / H], amount: 0.45 },
   parts,
 };
 

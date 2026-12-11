@@ -1,5 +1,3 @@
-import type { CharacterId } from '../characters/types';
-
 export type ParamId =
   | 'ParamAngleX'
   | 'ParamAngleY'
@@ -43,10 +41,7 @@ export type ParamId =
   | 'ParamEyeJellyY'
   | 'ParamLashWiggle'
   | 'ParamSkirtSway'
-  | 'ParamRibbonSway'
-  | 'ParamTailSway'
-  | 'ParamBustX'
-  | 'ParamBustY';
+  | 'ParamRibbonSway';
 
 export type ParamGroupId = 'head' | 'eyes' | 'brows' | 'mouth' | 'body' | 'physics';
 
@@ -72,13 +67,16 @@ export interface PartRect {
   h: number;
 }
 
-export type {
-  CharacterId,
-  CharacterPack,
-  CharacterRenderConfig,
-  ParsedRigManifest as RigManifest,
-  RigCapabilities,
-} from '../characters/types';
+export interface StudioCharacter {
+  id: 'custom';
+  name: string;
+  studioTitle: string;
+  rigUrl: string;
+}
+
+export const STUDIO_CHARACTERS: StudioCharacter[] = [
+  { id: 'custom', name: 'My Character', studioTitle: 'Live2D VTuber Window', rigUrl: './model/rig.json' },
+];
 
 export interface Live2DPartMeta {
   id: string;
@@ -94,6 +92,19 @@ export interface Live2DPartMeta {
   visible: boolean;
   opacity: number;
   clipBy?: string;
+}
+
+export interface RigManifest {
+  modelName: string;
+  version: string;
+  canvasWidth: number;
+  canvasHeight: number;
+  headPivot: [number, number];
+  neckPivot: [number, number];
+  eyeLCenter: [number, number];
+  eyeRCenter: [number, number];
+  mouthCenter: [number, number];
+  parts: Live2DPartMeta[];
 }
 
 export interface ExpressionPreset {
@@ -119,10 +130,6 @@ export interface PhysicsConfig {
   eyeJellyIntensity: number;
   clothIntensity: number;
   earBounce: number;
-  /** Bust local mesh-deform physics strength (0 = off). */
-  bustIntensity: number;
-  /** Bust softness: higher = lower spring rate and less damping (longer, looser jiggle). */
-  bustSoftness: number;
   breathEnabled: boolean;
   breathSpeed: number;
   breathAmp: number;
@@ -131,34 +138,7 @@ export interface PhysicsConfig {
   ledPulse: boolean;
 }
 
-export interface PhysicsExternalForce {
-  gravityX: number;
-  gravityY: number;
-  impulseX: number;
-  impulseY: number;
-}
-
-export type TrackingMode = 'manual' | 'cursor' | 'gyro' | 'demo' | 'webcam';
-export type TrackingSource = 'webcam' | 'iphone';
-
-export interface IPhoneBridgeStatus {
-  connected: boolean;
-  receiving: boolean;
-  iphoneIp: string;
-  iphonePort: number;
-  listenPort: number;
-  pps: number;
-  pcIps: string[];
-  lastError: string | null;
-}
-
-export interface SharedStudioControl {
-  characterId?: CharacterId;
-  expressionId?: string;
-  partVisibility?: Record<string, boolean>;
-  calibrateSeq?: number;
-  trackingConfig?: Partial<FaceTrackingConfig>;
-}
+export type TrackingMode = 'manual' | 'cursor' | 'demo' | 'webcam';
 
 export interface FaceTrackingConfig {
   mode: TrackingMode;
@@ -190,8 +170,7 @@ export interface RenderOptions {
   showMeshWireframe: boolean;
   showPivots: boolean;
   showBounds: boolean;
-  backgroundStyle: 'studio' | 'transparent' | 'dark' | 'chroma' | 'image';
-  backgroundImageUrl?: string | null;
+  backgroundStyle: 'studio' | 'transparent' | 'dark' | 'chroma';
   zoom: number;
   panX: number;
   panY: number;
@@ -251,9 +230,6 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
   { id: 'ParamLashWiggle', label: 'Lash Wiggle', labelZh: '睫毛微颤', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamSkirtSway', label: 'Skirt', labelZh: '裙摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamRibbonSway', label: 'Ribbon', labelZh: '飘带与腰包', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
-  { id: 'ParamTailSway', label: 'Whale Tail', labelZh: '鲸鱼尾摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
-  { id: 'ParamBustX', label: 'Bust Sway', labelZh: '胸部左右摇', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
-  { id: 'ParamBustY', label: 'Bust Bounce', labelZh: '胸部上下摇', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
 ];
 
 export function createDefaultParams(): ParamValues {
@@ -447,7 +423,7 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
     name: 'Starry / Wow',
     nameZh: '星芒惊喜',
     accent: '#5FD3F3',
-    description: '语核四芒星亮眼 + 圆唇 O 型 + 猫耳高亮',
+    description: '星芒亮眼 + 圆唇 O 型',
     params: {
       ParamEyeLOpen: 1.22,
       ParamEyeROpen: 1.22,
@@ -496,6 +472,34 @@ export const EXPRESSION_PRESETS: ExpressionPreset[] = [
       ParamCheekPuff: 0,
       ParamCheek: 0.32,
       ParamCatEarGlow: 1.2,
+    },
+  },
+  {
+    id: 'sad',
+    name: 'Sad',
+    nameZh: '难受',
+    accent: '#7E93BE',
+    description: '眉头内侧上扬 + 眼睛睁着 + 嘴角下撇',
+    params: {
+      ParamEyeLOpen: 0.88,
+      ParamEyeROpen: 0.88,
+      ParamEyeLSmile: 0,
+      ParamEyeRSmile: 0,
+      ParamEyeStarry: 0,
+      ParamBrowLY: 0.55,
+      ParamBrowRY: 0.55,
+      ParamBrowLAngle: 0.65,
+      ParamBrowRAngle: 0.65,
+      ParamBrowLForm: 0.5,
+      ParamBrowRForm: 0.5,
+      ParamMouthOpenY: 0.08,
+      ParamMouthForm: -0.85,
+      ParamMouthFunnel: 0,
+      ParamMouthPucker: 0,
+      ParamMouthX: 0,
+      ParamCheekPuff: 0,
+      ParamCheek: 0.25,
+      ParamCatEarGlow: 0.6,
     },
   },
 ];
